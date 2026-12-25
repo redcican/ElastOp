@@ -10,7 +10,8 @@ Every corpus part and every test suite is a folder with four files, written by `
 | `force.npy` | `[N, 128, 128, 2]`, float32 | `[N, 32, 32, 32, 3]`, float32 |
 | `meta.npz` | per trajectory: `kappa`, `f0`, `ell`, `frac`, `sign`, `width`, `impact`; `t_total`, `nf`, `per`, `done` (and `domain`, `load`, `media` for suites) | the same, with `levels` |
 
-- `fields.npy` holds the fine reference after a low-pass filter to the stored grid; frame 0 is the state of rest.
+- `fields.npy` holds the fine reference after a low-pass filter to the stored grid; frame 0 is the initial state
+  (rest, except in `data/op/suite_velocity`, which starts from a band-limited velocity without a force).
   The evaluation filters it further to the solution grid of the model.
 - `medium.npy` holds the map `m` in (-1, 1); Young's modulus is `kappa ** (m / 2)`, i.e. the log-stiffness map
   read by the network is `s = 0.5 * log(kappa) * m`. Poisson's ratio is 0.3 and the density is one.

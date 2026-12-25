@@ -12,7 +12,8 @@ set of weights serves any load, initial state, time horizon and domain size, and
 
 Code for the paper *A foundation model that predicts coarse operators for waves and equilibrium in heterogeneous
 elastic solids* (Shikun Chen, manuscript in preparation). Trained weights:
-[huggingface.co/Shikun/ElastOp](https://huggingface.co/Shikun/ElastOp).
+[huggingface.co/Shikun/ElastOp](https://huggingface.co/Shikun/ElastOp). Reference data:
+[huggingface.co/datasets/Shikun/ElastOp-data](https://huggingface.co/datasets/Shikun/ElastOp-data).
 
 ## Results in brief
 
@@ -130,7 +131,7 @@ elastop/op/        two dimensions
 elastop/op3/       three dimensions (same structure)
 elastop/solid/     model and loss of the fine-tuned Poseidon baseline
 elastop/weights.py registry and loader of the released weights
-scripts/           download_weights.py, export_weights.py
+scripts/           download_weights.py, download_data.py, export_weights.py
 examples/          quickstart.py
 configs/           training arguments of every released model
 docs/              reproduce.md (data, training and evaluation commands of the paper), data_format.md
@@ -139,9 +140,16 @@ tests/             structural tests (SPD stiffness, symmetric operator, energy c
 
 ## Reproducing the paper
 
-[docs/reproduce.md](docs/reproduce.md) lists the commands that generate the data (about 64 GB), train every
-model and produce each table. The reference data are not hosted; the generators are deterministic for a given
-seed and device type.
+[docs/reproduce.md](docs/reproduce.md) lists the commands that generate the data, train every model and produce
+each table. The reference data of the paper (training corpus and all test sets, 37 GB) are hosted at
+[huggingface.co/datasets/Shikun/ElastOp-data](https://huggingface.co/datasets/Shikun/ElastOp-data):
+
+```bash
+python scripts/download_data.py                  # everything, into data/op and data/op3
+python scripts/download_data.py --sets suites    # two-dimensional test suites only, 4 GB
+```
+
+The generators reproduce the data as well; they are deterministic for a given seed and device type.
 
 ## Citation
 

@@ -14,7 +14,12 @@ Hardware of the paper: two GPUs with 16 GB of memory. One process per GPU. Every
 
 ## 1. Reference data
 
-Two dimensions, fine grid 512², stored on 128² (about 60 GB in total; 3584 trajectories in 1792 media).
+The data of the paper are hosted at
+[huggingface.co/datasets/Shikun/ElastOp-data](https://huggingface.co/datasets/Shikun/ElastOp-data) (37 GB);
+`python scripts/download_data.py` writes them to `data/op` and `data/op3`, and the generation below can be
+skipped. The groups `--sets corpus`, `suites` and `3d` download a part.
+
+Two dimensions, fine grid 512², stored on 128² (28 GB in total; the corpus holds 3584 trajectories in 1792 media).
 
 ```bash
 # two-phase media, contrast 1.5 to 20, correlation length 6 to 16 voxels
@@ -43,6 +48,7 @@ $G --n 32 --width 1.5      --seed 2010 --out data/op/suite_sharp
 $G --n 32 --kappa 50 100   --seed 2101 --out data/op/suite_contrast2
 python elastop/op/gen_suite.py --batch 4 --n 16 --domain 2 --seed 2009 --out data/op/suite_domain2
 python elastop/op/gen_suite.py --batch 2 --n 8  --domain 4 --seed 2102 --out data/op/suite_domain4
+$G --n 32 --load velocity  --seed 2002 --out data/op/suite_velocity     # impulsive start (limit of static condensation)
 ```
 
 Three dimensions, fine grid 128³, stored on 32³:
@@ -57,7 +63,7 @@ python elastop/op3/gen.py --n 16  --batch 4 --seed 4003 --media mix --load sourc
 The generators draw their random numbers on the device (`--device`, default `cuda:0`); the corpus of the paper
 was generated on GPUs. `data/op/v2_smooth` of the paper holds the first 112 trajectories of a run that was
 started with `--n 384`; the random numbers of a batch depend on the seed and on the index of the batch only, so
-`--n 112` gives the same trajectories.
+`--n 112` gives the same trajectories. The hosted copy holds these 112 trajectories.
 
 ## 2. Training
 
@@ -95,6 +101,7 @@ python elastop/op/static_eval.py --runs Q64 --suites data/op/src_1 data/op/v2_le
 python elastop/op/energy.py --runs Q64 --out runs/energy_Q64.json
 # references without learning: Galerkin model and static condensation (8 test trajectories; slower than the fine solve)
 python elastop/op/ceiling.py --data $PARTS --split test --run Q64 --count 8 --stride 20 --batch 4 --tol 1e-3 --out runs/ceiling_Q64.json
+python elastop/op/ceiling.py --data data/op/suite_velocity --split all --run Q64 --count 4 --stride 8 --batch 4 --tol 1e-3 --out runs/ceiling_velocity.json   # impulsive start
 # closed-form rules on the coefficient grid and the predicted matrices at interfaces
 python elastop/op/interface.py --run Q64 --out runs/interface_Q64.json
 # error against operation count: classical solver on finer grids
