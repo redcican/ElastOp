@@ -38,7 +38,7 @@ rule. The energy of a prediction is conserved to 3×10⁻⁵ over the long horiz
 
 Limits that the paper states and that apply to this code:
 
-- At equal operation count, the learned operator is 1.2 to 2.2 times more accurate than the classical solver on
+- At equal operation count, ElastOp is 1.2 to 2.2 times more accurate than the classical solver on
   a finer grid; below an error of about 1 %, the classical solver on a finer grid is cheaper. No speed-up is
   claimed in that range.
 - The effective (homogenized) stiffness of a cell is predicted less accurately than by non-periodic
