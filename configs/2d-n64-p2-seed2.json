@@ -1,0 +1,38 @@
+{
+ "name": "2d-n64-p2-seed2",
+ "run": "Q64_s2",
+ "model": {
+  "factor": 8,
+  "density": false,
+  "anisotropic": true,
+  "stencil": 1,
+  "quad": 2,
+  "cgrid": 0
+ },
+ "training_args": {
+  "name": "Q64_s2",
+  "data": [
+   "data/op/src_1",
+   "data/op/src_2",
+   "data/op/v2_levels",
+   "data/op/v2_grf_a",
+   "data/op/v2_smooth",
+   "data/op/v2_smooth_b"
+  ],
+  "nc": 64,
+  "nf": 512,
+  "epochs": 30,
+  "batch": 8,
+  "window": 2,
+  "lr": 0.0003,
+  "val_every": 2,
+  "quad": 2,
+  "stencil": 1,
+  "init": "",
+  "no_density": true,
+  "isotropic": false,
+  "frac": 1.0,
+  "seed": 2,
+  "tight": true
+ }
+}

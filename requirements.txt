@@ -1,0 +1,9 @@
+torch>=2.1
+numpy>=1.26
+safetensors>=0.4
+huggingface_hub>=0.23
+# field-model baselines only:
+# neuraloperator>=2.0      (FNO; elastop/op/field_baseline.py, elastop/op3/field_baseline.py)
+# scOT from https://github.com/camlab-ethz/poseidon  (fine-tuned Poseidon baseline; elastop/op/phase_baseline.py)
+# tests:
+# pytest

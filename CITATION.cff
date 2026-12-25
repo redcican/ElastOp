@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below."
+title: "ElastOp: a foundation model that predicts coarse operators for waves and equilibrium in heterogeneous elastic solids"
+type: software
+license: MIT
+authors:
+  - family-names: Chen
+    given-names: Shikun
+repository-code: "https://github.com/redcican/ElastOp"
+preferred-citation:
+  type: unpublished
+  title: "A foundation model that predicts coarse operators for waves and equilibrium in heterogeneous elastic solids"
+  authors:
+    - family-names: Chen
+      given-names: Shikun
+  year: 2026
+  notes: "Manuscript in preparation."

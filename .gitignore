@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+/data
+/runs/
+/hf_export/
+/external/
+*.npy
+*.npz
+*.pt
+*.safetensors

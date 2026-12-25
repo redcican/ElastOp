@@ -1,0 +1,33 @@
+{
+ "name": "3d-n32-p1.25",
+ "run": "Q3c40_e40",
+ "model": {
+  "factor": 4,
+  "quad": 2,
+  "width": 96,
+  "depth": 6,
+  "anisotropic": true,
+  "cgrid": 40
+ },
+ "training_args": {
+  "name": "Q3c40_e40",
+  "data": [
+   "data/op3/src_1"
+  ],
+  "nc": 32,
+  "nf": 128,
+  "epochs": 40,
+  "batch": 2,
+  "window": 4,
+  "lr": 0.0003,
+  "val_every": 2,
+  "quad": 2,
+  "width": 96,
+  "depth": 6,
+  "isotropic": false,
+  "seed": 0,
+  "init": "",
+  "cgrid": 40,
+  "safety": 0.6
+ }
+}
