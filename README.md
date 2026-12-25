@@ -11,7 +11,8 @@ set of weights serves any load, initial state, time horizon and domain size, and
 ![Overview](assets/overview.png)
 
 Code for the paper *A foundation model that predicts coarse operators for waves and equilibrium in heterogeneous
-elastic solids* (Shikun Chen, manuscript in preparation). Trained weights: see [Weights](#weights).
+elastic solids* (Shikun Chen, manuscript in preparation). Trained weights:
+[huggingface.co/Shikun/ElastOp](https://huggingface.co/Shikun/ElastOp).
 
 ## Results in brief
 
@@ -93,8 +94,8 @@ with torch.no_grad():
 
 ## Weights
 
-The weights are being uploaded to the Hugging Face Hub; the link will be added here. Each model is a folder with
-`model.safetensors` and `config.json`.
+The weights are on the Hugging Face Hub: [huggingface.co/Shikun/ElastOp](https://huggingface.co/Shikun/ElastOp). Each model is a
+folder with `model.safetensors` and `config.json`; `weights.load(name)` downloads it on first use.
 
 | Name | Grids (unknowns / stiffness) | Test error | Note |
 |---|---|---|---|

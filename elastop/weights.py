@@ -13,7 +13,7 @@ op/ that takes a stiffness.
 """
 import json, os
 
-HF_REPO = os.environ.get("ELASTOP_HF_REPO", "")           # set to "<user>/ElastOp" once the weights are on the Hub
+HF_REPO = os.environ.get("ELASTOP_HF_REPO", "Shikun/ElastOp")           # https://huggingface.co/Shikun/ElastOp
 
 # name -> run directory used by the scripts (runs/<run>/best.pt), dimension, and the error on the test split in percent
 MODELS = {
@@ -52,7 +52,7 @@ def fetch(name, repo=None):
         return name
     repo = repo or HF_REPO
     if not repo:
-        raise RuntimeError("no Hugging Face repository given: pass repo='<user>/ElastOp', set ELASTOP_HF_REPO, or give a local folder")
+        raise RuntimeError("no Hugging Face repository given: pass repo=..., set ELASTOP_HF_REPO, or give a local folder")
     from huggingface_hub import snapshot_download
     return os.path.join(snapshot_download(repo, allow_patterns=[f"{name}/*"]), name)
 

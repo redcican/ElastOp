@@ -1,7 +1,7 @@
 """Downloads released models and writes them in the layout that the scripts of elastop/op and elastop/op3 expect:
 runs/<run>/best.pt (state dict) and runs/<run>/log.json (training arguments).
 
-Usage:  python scripts/download_weights.py [--models 2d-n64-p2 3d-n32-p1.5] [--repo <user>/ElastOp] [--local hf_export]
+Usage:  python scripts/download_weights.py [--models 2d-n64-p2 3d-n32-p1.5] [--repo Shikun/ElastOp] [--local hf_export]
 """
 import argparse, json, os, sys
 import torch
