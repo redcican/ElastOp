@@ -118,7 +118,7 @@ class QuadOp:
 
     def apply(self, e):
         n = e.shape[-1]
-        return lowpass(stress(upsample(e, self.pn), self.C), n)
+        return lowpass(stress(upsample(no_nyquist(e), self.pn), self.C), n)   # interpolation and filter exclude the Nyquist modes, as in rollout_fast: transposes of each other
 
 
 class RelaxOp(QuadOp):
@@ -227,6 +227,13 @@ def rollout_fast(u, v, C, rinv, frames, dt_frame, cmax, force=None, f0=None, t0=
                 out.append(keep(torch.cat([iR(Vh + 0.5 * dt * G), iR(U)], 1)))
             Vh = Vh + dt * G
     return torch.stack(out, 1)
+
+
+def no_nyquist(f):
+    """removes the Nyquist modes of a periodic field [..., n, n] (n even), which the interpolation of the paper excludes"""
+    F = torch.fft.fft2(f); h = f.shape[-1] // 2
+    F[..., h, :] = 0; F[..., :, h] = 0
+    return torch.fft.ifft2(F).real
 
 
 def lowpass(f, n_out):

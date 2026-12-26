@@ -52,6 +52,15 @@ def test_operator_is_symmetric_positive_semidefinite():
     assert (x * K(x)).sum() >= 0
 
 
+def test_operator_is_symmetric_for_any_grid_field():
+    """also for fields with Nyquist modes, which interpolation and filter both exclude"""
+    s = medium().double(); C, _ = net()(s); K = lambda w: -S.div(S.stress(S.grad(w), C))
+    x, y = torch.randn(1, 2, NC, NC, dtype=torch.float64), torch.randn(1, 2, NC, NC, dtype=torch.float64)
+    a, b = (y * K(x)).sum(), (x * K(y)).sum()
+    assert abs(a - b) <= 1e-10 * abs(a)
+    assert (x * K(x)).sum() >= 0
+
+
 def test_energy_is_conserved_without_load():
     s = medium().double(); C, _ = net()(s)
     v0 = S.upsample(S.lowpass(torch.randn(1, 2, NC, NC, dtype=torch.float64), 4), NC); u0 = torch.zeros_like(v0)
