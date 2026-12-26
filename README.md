@@ -151,17 +151,6 @@ python scripts/download_data.py --sets suites    # two-dimensional test suites o
 
 The generators reproduce the data as well; they are deterministic for a given seed and device type.
 
-## Citation
-
-```bibtex
-@unpublished{chen2026elastop,
-  author = {Chen, Shikun},
-  title  = {A foundation model that predicts coarse operators for waves and equilibrium in heterogeneous elastic solids},
-  year   = {2026},
-  note   = {Manuscript in preparation}
-}
-```
-
 ## License and acknowledgments
 
 MIT, see [LICENSE](LICENSE). The field-model baselines build on
