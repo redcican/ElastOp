@@ -26,7 +26,7 @@ stiffness contrast up to 50, fine grid 512², 64² unknowns).
 | **ElastOp** (three seeds: 0.96, 0.95, 0.95 %) | **0.96 %** |
 | Best classical coefficient rule (non-periodic homogenization) | 4.80 % |
 | Filtered log-stiffness / stiffness sampled at the nodes | 5.39 % / 7.66 % |
-| Best learned field model (U-Net, autoregressive, 19 h of training) | 3.43 % |
+| Best learned field model (U-Net, autoregressive, 80 epochs, 38 h of training) | 2.67 % |
 | FNO, autoregressive / Poseidon, fine-tuned / FNO, direct | 14.3 % / 30.2 % / 35.5 % |
 | Static-condensation operator (reference without learning, 8 trajectories) | 0.04 % |
 

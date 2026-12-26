@@ -124,9 +124,9 @@ stability limit of that operator, obtained by power iteration. The three-dimensi
 pip install neuraloperator
 python elastop/op/field_baseline.py --name F64_fno_direct --data $PARTS --mode direct --arch fno  --epochs 30
 python elastop/op/field_baseline.py --name F64_fno_ar     --data $PARTS --mode ar     --arch fno  --epochs 20
-python elastop/op/field_baseline.py --name F64_unet_ar40  --data $PARTS --mode ar     --arch unet --epochs 40 --val_every 4
-python elastop/op/field_baseline.py --name F64_unet_ar40  --data $PARTS --mode ar --arch unet --eval_only --split test --suites $PARTS --out runs/base_unet_test.json
-python elastop/op/field_baseline.py --name F64_unet_ar40  --data $PARTS --mode ar --arch unet --eval_only --split all --suites $SUITES --out runs/base_unet_suites.json
+python elastop/op/field_baseline.py --name F64_unet_ar80  --data $PARTS --mode ar     --arch unet --epochs 80 --val_every 8
+python elastop/op/field_baseline.py --name F64_unet_ar80  --data $PARTS --mode ar --arch unet --eval_only --split test --suites $PARTS --out runs/base_unet_test.json
+python elastop/op/field_baseline.py --name F64_unet_ar80  --data $PARTS --mode ar --arch unet --eval_only --split all --suites $SUITES --out runs/base_unet_suites.json
 python elastop/op3/field_baseline.py --name fno3_ar    --data data/op3/src_1 --mode ar     --arch fno  --width 48 --epochs 30
 python elastop/op3/field_baseline.py --name unet3_ar   --data data/op3/src_1 --mode ar     --arch unet --unet 32 64 128 --epochs 15 --val_every 3
 python elastop/op3/field_baseline.py --name fno3_direct --data data/op3/src_1 --mode direct --arch fno --width 48 --epochs 30
@@ -145,7 +145,7 @@ python elastop/op/phase_baseline.py --name F64_phase --data $PARTS --eval_only -
 
 On the 184 test trajectories: ElastOp 0.96 % (seeds 0.96, 0.95, 0.95), p = 1.5: 1.08 %, p = 1.25: 1.31 %,
 per-node form 2.66 %, non-periodic homogenization 4.80 %, filtered log-stiffness 5.39 %, nodal sampling 7.66 %,
-U-Net (40 epochs) 3.43 %, autoregressive FNO 14.3 %, fine-tuned Poseidon 30.2 %, direct FNO 35.5 %. Static
+U-Net 2.67 % (80 epochs; 3.43 % with 40, 4.69 % with 20), autoregressive FNO 14.3 %, fine-tuned Poseidon 30.2 %, direct FNO 35.5 %. Static
 condensation on 8 of these trajectories: 0.04 %. Three dimensions, 64 test trajectories: 1.08 % (p = 1.5),
 1.15 % (p = 1.25), filtered log-stiffness 4.27 %. An evaluation of the released `2d-n64-p2` and `2d-n64-p1.5`
 weights with the commands above reproduces the per-part errors of the paper to four decimal places; the last
